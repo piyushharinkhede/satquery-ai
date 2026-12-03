@@ -1,3 +1,13 @@
+---
+title: SatQuery AI
+emoji: 🛰️
+colorFrom: blue
+colorTo: indigo
+sdk: docker
+app_port: 7860
+pinned: false
+---
+
 # SatQuery AI — SIH26167
 
 SatQuery AI is a local-first satellite/aerial image analysis application. It has a React dashboard, a FastAPI REST API, SQLite-backed analysis history, and optional pretrained inference adapters.
@@ -53,6 +63,12 @@ npm run dev
 ```
 
 Open the Vite URL printed in the terminal. Set `VITE_API_URL` in `frontend/.env` if the API is hosted somewhere other than `http://localhost:8000`.
+
+### Deploy as a Hugging Face Space
+
+The root `Dockerfile` builds the React frontend and serves it from the FastAPI application, so the UI and API share one origin. Create a new Docker Space and push this repository to it, or connect the repository through Hugging Face. The Space listens on port `7860`; pretrained weights are fetched lazily on the first inference request.
+
+The default CPU Space can run inference more slowly than a GPU. Its writable local filesystem is temporary: SQLite history, uploaded images, and cached model weights may be lost when the Space restarts. Configure persistent storage before relying on retained data. Avoid uploading sensitive imagery to a public demo.
 
 ## Model configuration and limitations
 

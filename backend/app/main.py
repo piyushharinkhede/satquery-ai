@@ -1,11 +1,13 @@
 import uuid
 import io
+import os
 from pathlib import Path
 from typing import Any
 
 from fastapi import FastAPI, File, Form, HTTPException, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import Response
+from fastapi.staticfiles import StaticFiles
 from PIL import Image
 from pydantic import BaseModel, Field
 
@@ -224,3 +226,17 @@ def _dominant_category(segmentation: dict[str, Any]) -> str | None:
     if not distribution:
         return None
     return max(distribution, key=lambda category: distribution[category]["percentage"])
+
+
+frontend_dist = Path(
+    os.environ.get(
+        "FRONTEND_DIST_DIR",
+        str(settings.data_root.parent / "frontend" / "dist"),
+    )
+)
+if frontend_dist.is_dir():
+    app.mount(
+        "/",
+        StaticFiles(directory=str(frontend_dist), html=True),
+        name="frontend",
+    )
