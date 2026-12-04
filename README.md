@@ -68,6 +68,10 @@ Open the Vite URL printed in the terminal. Set `VITE_API_URL` in `frontend/.env`
 
 The root `Dockerfile` builds the React frontend and serves it from the FastAPI application, so the UI and API share one origin. Create a new Docker Space and push this repository to it, or connect the repository through Hugging Face. The Space listens on port `7860`; pretrained weights are fetched lazily on the first inference request.
 
+### Deploy the Streamlit app
+
+This repository includes `streamlit_app.py`, a Streamlit interface that calls the same Python inference modules as the FastAPI backend. To deploy on Streamlit Community Cloud, connect `piyushharinkhede/satquery-ai`, select branch `main`, set the app file to `streamlit_app.py`, and deploy. The app uses `requirements.txt`; initial setup and first model inference can take several minutes while dependencies and pretrained weights download. Streamlit Community Cloud local storage is temporary, so session history is not durable. The Streamlit app deploys independently from the React/FastAPI deployment.
+
 The default CPU Space can run inference more slowly than a GPU. Its writable local filesystem is temporary: SQLite history, uploaded images, and cached model weights may be lost when the Space restarts. Configure persistent storage before relying on retained data. Avoid uploading sensitive imagery to a public demo.
 
 ## Model configuration and limitations
